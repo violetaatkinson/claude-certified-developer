@@ -36,7 +36,7 @@ Staying consistent while studying isn't always easy. Between courses, docs and e
 
 ## ⚠️ Disclaimer
 
-This is a personal study project and is not affiliated with or endorsed by Anthropic. Exam details may change, so always check the official certification page.
+This is a personal study project and is not affiliated with or endorsed by Anthropic. <br/>Exam details may change, so always check the official certification page.
 
 ## 👩‍💻 Author
 
