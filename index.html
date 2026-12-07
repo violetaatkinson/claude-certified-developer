@@ -82,6 +82,7 @@ main.wrap{padding-bottom:clamp(64px,10vw,110px)}
 .road text{font:500 12.5px Geist,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .road .nd{transition:fill .3s,stroke .3s}
 .road .pul{animation:pul 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@media(max-width:559px){.road{height:210px;margin-top:20px}}
 @keyframes pul{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(2.4)}}
 .meta{margin-top:12px;color:var(--mute);font-size:14px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
 .meta b{color:var(--ink);font-weight:500}
@@ -404,15 +405,19 @@ const totals=()=>{
 const road=document.getElementById('road');
 const drawRoad=()=>{
  const W=road.clientWidth,H=road.clientHeight,t=T[lang];if(!W)return;
- const n=courses.length,small=W<560,padL=small?14:26,padR=small?28:46,amp=small?10:16,cy=H/2-10;
- const pts=[];for(let i=0;i<=n;i++){const x=padL+i*(W-padL-padR)/n;pts.push([x,cy+Math.sin(i*.75+.4)*amp])}
+ const n=courses.length,small=W<560;
+ const pts=[];
+ if(small){const pl=22,pr=22,cols=6,step=(W-pl-pr)/cols,y1=48,y2=140;
+  for(let i=0;i<=cols;i++)pts.push([pl+i*step,y1+Math.sin(i*1.1)*6]);
+  for(let j=cols-1;j>=0;j--)pts.push([pl+j*step+step/2,y2+Math.sin(j*1.1)*6]);
+ }else{const padL=26,padR=46,amp=16,cy=H/2-10;for(let i=0;i<=n;i++){const x=padL+i*(W-padL-padR)/n;pts.push([x,cy+Math.sin(i*.75+.4)*amp])}}
  const path=p=>{let d=`M${p[0][0]},${p[0][1]}`;for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;d+=` C${b[0]+(c[0]-a[0])/6},${b[1]+(c[1]-a[1])/6} ${c[0]-(e[0]-b[0])/6},${c[1]-(e[1]-b[1])/6} ${c[0]},${c[1]}`}return d};
  let k=-1;courses.forEach((c,i)=>{if(on(c.id)&&k===i-1)k=i});
  const r=recId(),done=courses.filter(c=>on(c.id)).length,all=done===n;
  const ri=courses.findIndex(c=>c.id===r);
  const end=all?n:(ri>=0?ri:k+1);
  const prog=end>0?path(pts.slice(0,end+1)):'';
- const R=small?7:10;
+ const R=small?11:10;
  let o=`<defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#4ADE9A"/><stop offset=".6" stop-color="#A78BFA"/><stop offset="1" stop-color="#C4B5FD"/></linearGradient><radialGradient id="sg"><stop offset="0" stop-color="#C4B5FD" stop-opacity=".35"/><stop offset="1" stop-color="#A78BFA" stop-opacity="0"/></radialGradient><filter id="gl" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>`;
  const full=path(pts);
  o+=`<path d="${full}" fill="none" stroke="rgba(245,243,250,.05)" stroke-width="12" stroke-linecap="round"/>`;
@@ -422,12 +427,12 @@ const drawRoad=()=>{
   o+=`<g><title>${num} · ${c.n}</title>`;
   if(nx)o+=`<circle class="pul" cx="${x}" cy="${y}" r="${R}" fill="none" stroke="#C4B5FD" stroke-width="2"/>`;
   if(d){o+=`<circle cx="${x}" cy="${y}" r="${R}" fill="#4ADE9A"/><path d="M${x-R*.38},${y+.2} l${R*.26},${R*.26} l${R*.5},-${R*.52}" fill="none" stroke="#0D0D12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`}
-  else{o+=`<circle cx="${x}" cy="${y}" r="${R}" fill="${nx?'#221D33':'#17171F'}" stroke="${nx?'#C4B5FD':'#3E3A4F'}" stroke-width="${nx?2:1.5}"/>`;if(!small)o+=`<text x="${x}" y="${y+3.6}" text-anchor="middle" style="font:600 10px Geist,sans-serif;fill:${nx?'#C4B5FD':'#77728C'};stroke:none">${num}</text>`}
+  else{o+=`<circle cx="${x}" cy="${y}" r="${R}" fill="${nx?'#221D33':'#17171F'}" stroke="${nx?'#C4B5FD':'#3E3A4F'}" stroke-width="${nx?2:1.5}"/>`;o+=`<text x="${x}" y="${y+3.6}" text-anchor="middle" style="font:600 10px Geist,sans-serif;fill:${nx?'#C4B5FD':'#77728C'};stroke:none">${num}</text>`}
   o+=`</g>`;
  });
- const [gx,gy]=pts[n],SR=small?13:17;
+ const [gx,gy]=pts[n],SR=small?15:17;
  o+=`<circle cx="${gx}" cy="${gy}" r="${SR*2.2}" fill="url(#sg)"/><circle cx="${gx}" cy="${gy}" r="${SR}" fill="${all?'url(#rg)':'#1E1830'}" stroke="url(#rg)" stroke-width="2"/><path transform="translate(${gx},${gy}) scale(${SR/22}) translate(-12,-12.5)" d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6L12 16.8 6.7 19.6l1.1-6L3.4 9.4l6-.8z" fill="${all?'#0D0D12':'#C4B0FF'}"/>`;
- o+=`<text x="${pts[0][0]}" y="${pts[0][1]+R+20}" text-anchor="middle">${t.start}</text><text x="${gx}" y="${gy+SR+20}" text-anchor="middle" style="fill:#C4B0FF;font-weight:600">${t.goal}</text>`;
+ o+=`<text x="${pts[0][0]}" y="${small?pts[0][1]-R-10:pts[0][1]+R+20}" text-anchor="${small?'start':'middle'}" ${small?'dx="-10"':''}>${t.start}</text><text x="${gx}" y="${gy+SR+20}" text-anchor="middle" style="fill:#C4B0FF;font-weight:600">${t.goal}</text>`;
  road.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${o}</svg>`;
 };
 const roadObs=new ResizeObserver(drawRoad);roadObs.observe(road);
