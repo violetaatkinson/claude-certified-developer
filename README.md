@@ -2,7 +2,7 @@
 
 Interactive study tracker for the **Claude Certified Developer – Foundations** exam by Anthropic. 🚀
 
-🔗 **Live demo:** [your-link-here](https://your-link-here.vercel.app)
+🔗 **Live demo:** https://claude-certified-developer-omega.vercel.app/
 
 ![Roadmap preview](preview.png)
 
