@@ -144,7 +144,8 @@ main.wrap{padding-bottom:clamp(64px,10vw,110px)}
 .row .n{font-size:12.5px;font-weight:600;color:var(--vio);font-variant-numeric:tabular-nums}
 .row .nm{font-weight:500;cursor:pointer}
 .row .tg{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;align-items:center}
-.tm{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums;min-width:4.6em;justify-content:flex-end}
+.mx{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.tm{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
 .tm svg{width:13px;height:13px;color:var(--dim)}
 .row.done .tm{color:var(--dim)}
 .row.rec{background:linear-gradient(90deg,rgba(74,222,154,.09),transparent 70%)}
@@ -167,7 +168,7 @@ main.wrap{padding-bottom:clamp(64px,10vw,110px)}
 .row.open .more{display:block}
 .legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--mute);font-size:12.5px;margin-top:12px;padding-left:12px}
 .legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
-@media(max-width:640px){.row{grid-template-columns:22px 20px minmax(0,1fr) 30px;padding:11px 8px}.row .tg{grid-column:3;grid-row:2;justify-content:flex-start}.tm{min-width:0;justify-content:flex-start}.row .exp{grid-column:4;grid-row:1}.more{grid-column:3/-1}}
+@media(max-width:640px){.row{grid-template-columns:22px 20px minmax(0,1fr) 30px;padding:11px 8px}.row .tg{grid-column:3;grid-row:2;justify-content:flex-start}.row .exp{grid-column:4;grid-row:1}.more{grid-column:3/-1}}
 </style>
 <section class="sec" id="cursos">
   <div class="sh"><h2 data-t="hCur">Cursos de Claude Academy</h2><span id="curCount"></span></div>
@@ -371,7 +372,7 @@ const renderCourses=()=>{
   if(c.id===r)g.push(`<span class="badge g">${t.lgNext}</span>`);
   if(c.opt)g.push(`<span class="badge p">${t.opt}</span>`);
   const ex=c.big?`<span class="badge y">${t.exam}: ${c.e[x]}</span>`:(c.e?`<span class="badge">${t.exam}: ${c.e[x]}</span>`:`<span class="badge" style="background:rgba(245,243,250,.06);color:var(--mute)">${t.noTopic}</span>`);
-  return `<li class="row it${on(c.id)?' done':''}${c.id===r?' rec':''}${openC.has(c.id)?' open':''}" data-c="${c.id}"><span class="n">${String(i+1).padStart(2,'0')}</span>${ck(c.id)}<label class="nm" for="${c.id}">${c.n}</label><span class="tg">${g.join('')}<span class="tm"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${c.t==='L9'?(lang==='es'?'9 lecciones':'9 lessons'):c.t}</span></span><button class="exp" aria-label="Ver más" aria-expanded="${openC.has(c.id)}"><svg class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="more"><p>${c.d[x]}</p>${ex}</div></li>`;
+  return `<li class="row it${on(c.id)?' done':''}${c.id===r?' rec':''}${openC.has(c.id)?' open':''}" data-c="${c.id}"><span class="n">${String(i+1).padStart(2,'0')}</span>${ck(c.id)}<label class="nm" for="${c.id}">${c.n}</label><span class="tg">${g.join('')}</span><button class="exp" aria-label="Ver más" aria-expanded="${openC.has(c.id)}"><svg class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="more"><p>${c.d[x]}</p><div class="mx"><span class="tm"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${c.t==='L9'?(lang==='es'?'9 lecciones':'9 lessons'):c.t}</span>${ex}</div></div></li>`;
  }).join('');
  const rc=courses.find(c=>c.id===r),f=document.getElementById('focus');
  document.getElementById('fName').textContent=rc?rc.n:t.allDone;
