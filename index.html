@@ -143,7 +143,10 @@ main.wrap{padding-bottom:clamp(64px,10vw,110px)}
 .row:hover{background:var(--s1)}
 .row .n{font-size:12.5px;font-weight:600;color:var(--vio);font-variant-numeric:tabular-nums}
 .row .nm{font-weight:500;cursor:pointer}
-.row .tg{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.row .tg{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;align-items:center}
+.tm{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums;min-width:4.6em;justify-content:flex-end}
+.tm svg{width:13px;height:13px;color:var(--dim)}
+.row.done .tm{color:var(--dim)}
 .row.rec{background:linear-gradient(90deg,rgba(74,222,154,.09),transparent 70%)}
 .row.rec::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;border-radius:2px;background:var(--ok)}
 .row.done .nm{color:var(--dim);text-decoration:line-through;text-decoration-color:rgba(166,161,188,.5)}
@@ -164,7 +167,7 @@ main.wrap{padding-bottom:clamp(64px,10vw,110px)}
 .row.open .more{display:block}
 .legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--mute);font-size:12.5px;margin-top:12px;padding-left:12px}
 .legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
-@media(max-width:640px){.row{grid-template-columns:22px 20px minmax(0,1fr) 30px;padding:11px 8px}.row .tg{grid-column:3;grid-row:2;justify-content:flex-start}.row .exp{grid-column:4;grid-row:1}.more{grid-column:3/-1}}
+@media(max-width:640px){.row{grid-template-columns:22px 20px minmax(0,1fr) 30px;padding:11px 8px}.row .tg{grid-column:3;grid-row:2;justify-content:flex-start}.tm{min-width:0;justify-content:flex-start}.row .exp{grid-column:4;grid-row:1}.more{grid-column:3/-1}}
 </style>
 <section class="sec" id="cursos">
   <div class="sh"><h2 data-t="hCur">Cursos de Claude Academy</h2><span id="curCount"></span></div>
@@ -291,18 +294,18 @@ const I={
 };
 const tp={cc:['Claude Code · 8%','Claude Code · 8%'],ag:['Agentes · 17%','Agents · 17%'],tm:['Tools y MCP · 10%','Tools & MCP · 10%'],ai:['Apps e integración · 20%','Apps & integration · 20%'],gen:['Base general','General foundation'],half:['Casi la mitad del examen','Almost half the exam'],ev:['Evals y debugging · 10%','Evals & debugging · 10%']};
 const courses=[
- {id:'c-cc101',n:'Claude Code 101',b:'cc',i:'term',d:['Los primeros pasos con Claude Code.','First steps with Claude Code.'],e:['Claude Code (8%)','Claude Code (8%)']},
- {id:'c-plat101',n:'Claude Platform 101',b:'ai',i:'code',d:['Los primeros pasos con la plataforma y la API de Claude.','First steps with the Claude platform and API.'],e:['Apps e integración (20%)','Apps & integration (20%)']},
- {id:'c-evals',n:'Introduction to evals',b:'ev',i:'spark',d:['Cómo comprobar que las respuestas de la IA son buenas.','How to check that AI answers are good.'],e:['Evals y debugging (10%)','Evals & debugging (10%)']},
- {id:'c-ccia',n:'Claude Code in Action',b:'cc',i:'term',d:['Usar Claude Code en un proyecto real.','Using Claude Code on a real project.'],e:['Claude Code (8%)','Claude Code (8%)']},
- {id:'c-sub',n:'Introduction to Subagents',b:'ag',i:'agents',d:['Repartir una tarea entre agentes con su propio contexto.','Splitting a task among agents, each with its own context.'],e:['Agentes (17%)','Agents (17%)']},
- {id:'c-skills',n:'Introduction to Agent Skills',b:'cc',i:'spark',d:['Crear instrucciones reutilizables que Claude carga cuando hacen falta.','Creating reusable instructions that Claude loads when needed.'],e:['Claude Code (8%)','Claude Code (8%)']},
- {id:'c-fluency',n:'AI Fluency for Builders',opt:true,b:'gen',i:'brain',d:['Criterio para trabajar con IA. Base general, sin tema propio en el examen.','Judgment for working with AI. General foundation, no exam topic of its own.']},
- {id:'c-tools',n:'Tool use with the Messages API',b:'tm',i:'tool',d:['Darle a Claude funciones de tu código.','Giving Claude functions from your code.'],e:['Tools y MCP (10%)','Tools & MCP (10%)']},
- {id:'c-mcp',n:'Introduction to Model Context Protocol',b:'tm',i:'plug',d:['Crear servidores y clientes MCP (en Python).','Building MCP servers and clients (in Python).'],e:['Tools y MCP (10%)','Tools & MCP (10%)']},
- {id:'c-mcpadv',n:'Model Context Protocol: Advanced Topics',b:'tm',i:'layers',d:['MCP en producción, transportes y autenticación.','MCP in production, transports and authentication.'],e:['Tools y MCP (10%)','Tools & MCP (10%)']},
- {id:'c-sdlc',n:'The AI-Native SDLC Playbook',opt:true,b:'ai',i:'cycle',d:['IA en todo el ciclo de desarrollo, incluido CI.','AI across the whole development cycle, including CI.'],e:['Apps e integración (20%)','Apps & integration (20%)']},
- {id:'c-api',n:'Building with the Claude API',b:'half',i:'code',big:true,d:['El curso principal (API, prompts, caching, evals, agentes). Es el más largo: puedes ir haciéndolo por partes.','The core course (API, prompts, caching, evals, agents). It\'s the longest: you can do it in parts.'],e:['casi la mitad','almost half']}
+ {id:'c-cc101',t:'1.5 h',n:'Claude Code 101',b:'cc',i:'term',d:['Los primeros pasos con Claude Code.','First steps with Claude Code.'],e:['Claude Code (8%)','Claude Code (8%)']},
+ {id:'c-plat101',t:'1.5 h',n:'Claude Platform 101',b:'ai',i:'code',d:['Los primeros pasos con la plataforma y la API de Claude.','First steps with the Claude platform and API.'],e:['Apps e integración (20%)','Apps & integration (20%)']},
+ {id:'c-evals',t:'1 h',n:'Introduction to evals',b:'ev',i:'spark',d:['Cómo comprobar que las respuestas de la IA son buenas.','How to check that AI answers are good.'],e:['Evals y debugging (10%)','Evals & debugging (10%)']},
+ {id:'c-ccia',t:'1 h',n:'Claude Code in Action',b:'cc',i:'term',d:['Usar Claude Code en un proyecto real.','Using Claude Code on a real project.'],e:['Claude Code (8%)','Claude Code (8%)']},
+ {id:'c-sub',t:'45 min',n:'Introduction to Subagents',b:'ag',i:'agents',d:['Repartir una tarea entre agentes con su propio contexto.','Splitting a task among agents, each with its own context.'],e:['Agentes (17%)','Agents (17%)']},
+ {id:'c-skills',t:'1 h',n:'Introduction to Agent Skills',b:'cc',i:'spark',d:['Crear instrucciones reutilizables que Claude carga cuando hacen falta.','Creating reusable instructions that Claude loads when needed.'],e:['Claude Code (8%)','Claude Code (8%)']},
+ {id:'c-fluency',t:'L9',n:'AI Fluency for Builders',opt:true,b:'gen',i:'brain',d:['Criterio para trabajar con IA. Base general, sin tema propio en el examen.','Judgment for working with AI. General foundation, no exam topic of its own.']},
+ {id:'c-tools',t:'1.5 h',n:'Tool use with the Messages API',b:'tm',i:'tool',d:['Darle a Claude funciones de tu código.','Giving Claude functions from your code.'],e:['Tools y MCP (10%)','Tools & MCP (10%)']},
+ {id:'c-mcp',t:'1 h',n:'Introduction to Model Context Protocol',b:'tm',i:'plug',d:['Crear servidores y clientes MCP (en Python).','Building MCP servers and clients (in Python).'],e:['Tools y MCP (10%)','Tools & MCP (10%)']},
+ {id:'c-mcpadv',t:'1.5 h',n:'Model Context Protocol: Advanced Topics',b:'tm',i:'layers',d:['MCP en producción, transportes y autenticación.','MCP in production, transports and authentication.'],e:['Tools y MCP (10%)','Tools & MCP (10%)']},
+ {id:'c-sdlc',t:'1.5 h',n:'The AI-Native SDLC Playbook',opt:true,b:'ai',i:'cycle',d:['IA en todo el ciclo de desarrollo, incluido CI.','AI across the whole development cycle, including CI.'],e:['Apps e integración (20%)','Apps & integration (20%)']},
+ {id:'c-api',t:'9 h',n:'Building with the Claude API',b:'half',i:'code',big:true,d:['El curso principal (API, prompts, caching, evals, agentes). Es el más largo: puedes ir haciéndolo por partes.','The core course (API, prompts, caching, evals, agents). It\'s the longest: you can do it in parts.'],e:['casi la mitad','almost half']}
 ];
 const P='https://platform.claude.com/docs/en/',C='https://code.claude.com/docs/en/';
 const docs=[
@@ -368,7 +371,7 @@ const renderCourses=()=>{
   if(c.id===r)g.push(`<span class="badge g">${t.lgNext}</span>`);
   if(c.opt)g.push(`<span class="badge p">${t.opt}</span>`);
   const ex=c.big?`<span class="badge y">${t.exam}: ${c.e[x]}</span>`:(c.e?`<span class="badge">${t.exam}: ${c.e[x]}</span>`:`<span class="badge" style="background:rgba(245,243,250,.06);color:var(--mute)">${t.noTopic}</span>`);
-  return `<li class="row it${on(c.id)?' done':''}${c.id===r?' rec':''}${openC.has(c.id)?' open':''}" data-c="${c.id}"><span class="n">${String(i+1).padStart(2,'0')}</span>${ck(c.id)}<label class="nm" for="${c.id}">${c.n}</label><span class="tg">${g.join('')}</span><button class="exp" aria-label="Ver más" aria-expanded="${openC.has(c.id)}"><svg class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="more"><p>${c.d[x]}</p>${ex}</div></li>`;
+  return `<li class="row it${on(c.id)?' done':''}${c.id===r?' rec':''}${openC.has(c.id)?' open':''}" data-c="${c.id}"><span class="n">${String(i+1).padStart(2,'0')}</span>${ck(c.id)}<label class="nm" for="${c.id}">${c.n}</label><span class="tg">${g.join('')}<span class="tm"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${c.t==='L9'?(lang==='es'?'9 lecciones':'9 lessons'):c.t}</span></span><button class="exp" aria-label="Ver más" aria-expanded="${openC.has(c.id)}"><svg class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="more"><p>${c.d[x]}</p>${ex}</div></li>`;
  }).join('');
  const rc=courses.find(c=>c.id===r),f=document.getElementById('focus');
  document.getElementById('fName').textContent=rc?rc.n:t.allDone;
